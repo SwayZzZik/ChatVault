@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChatVault: AI chat archive</title>
+<style>
+:root{--bg:#f4f5f9;--pn:#fff;--ink:#171c2e;--mu:#5b6378;--ln:#dfe2ec;--ac:#2848d8;--acs:#e4e9ff;--hl:#ffe66b;--cd:#151a2c;--cdt:#e6e9f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--pn:#171b2d;--ink:#e8ebf6;--mu:#9aa2bd;--ln:#2a3050;--ac:#8ea2ff;--acs:#232a52;--hl:#6b5600;--cd:#0a0d19}}
+:root[data-theme="dark"]{--bg:#0f1220;--pn:#171b2d;--ink:#e8ebf6;--mu:#9aa2bd;--ln:#2a3050;--ac:#8ea2ff;--acs:#232a52;--hl:#6b5600;--cd:#0a0d19}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0;letter-spacing:-.01em}
+h3{font-size:18px;margin-bottom:8px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--ln);background:var(--pn)}
+h1{font-size:24px}
+nav{display:flex;gap:2px}
+.tab{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:6px 10px;color:var(--mu);cursor:pointer}
+.tab[aria-pressed=true]{color:var(--ink);border-color:var(--ac);font-weight:600}
+#q{flex:1;min-width:170px;max-width:440px;font:inherit;padding:8px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+.act{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.b{font:inherit;border:1px solid var(--ln);background:var(--pn);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+.b:hover{border-color:var(--ac)}
+.b.p{background:var(--ac);border-color:var(--ac);color:var(--pn);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:16px 20px 60px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{font:inherit;font-size:13px;padding:3px 11px;border-radius:99px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--pn)}
+.tg{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--acs)}
+.mu{color:var(--mu)}
+.cols{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+aside{max-height:78vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.it{text-align:left;font:inherit;color:inherit;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.it.on{border-color:var(--ac);box-shadow:inset 3px 0 0 var(--ac)}
+.it small{color:var(--mu)}
+.it span{color:var(--mu);font-size:13px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+article{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:20px 22px}
+article h2{font-size:26px;line-height:1.2}
+.m{margin:18px 0;display:grid;grid-template-columns:44px 1fr;gap:10px}
+.who{font-weight:600;color:var(--mu);font-size:13px;padding-top:2px}
+.bd{min-width:0;overflow-wrap:anywhere}
+.m.u .bd{border-left:3px solid var(--ac);padding-left:12px}
+.cb{margin:10px 0;border-radius:10px;overflow:hidden;background:var(--cd);color:var(--cdt)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:4px 10px;font:12px ui-monospace,Menlo,monospace;background:rgba(255,255,255,.07)}
+.cp{font:inherit;color:inherit;background:none;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:2px 9px;cursor:pointer}
+pre{margin:0;padding:12px;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font:.92em ui-monospace,Menlo,monospace;background:var(--acs);padding:1px 5px;border-radius:4px}
+mark{background:var(--hl);color:var(--ink);border-radius:3px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:14px}
+.lnk{font:inherit;background:none;border:0;color:var(--ac);cursor:pointer;padding:0;text-align:left;font-weight:600}
+.hero{font-size:clamp(26px,5vw,42px);line-height:1.12;margin:6px 0 16px;max-width:20em}
+.split{display:flex;height:46px;border-radius:12px;overflow:hidden;font-weight:600}
+.split div{display:flex;align-items:center;padding:0 14px;min-width:0;white-space:nowrap}
+.su{background:var(--ac);color:var(--pn)}
+.sa{background:var(--mu);color:var(--pn)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.kp div{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;color:var(--mu)}
+.kp b{display:block;font:600 28px Georgia,serif;color:var(--ink)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.br{display:grid;grid-template-columns:96px 1fr 34px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.br i{height:10px;border-radius:5px;background:var(--acs);position:relative;overflow:hidden}
+.br i:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--ac);border-radius:5px}
+.br b{text-align:right}
+.empty{max-width:560px;margin:8vh auto;text-align:center}
+.empty h2{font-size:32px;line-height:1.15;margin-bottom:14px}
+.ov{position:fixed;inset:0;background:rgba(10,12,25,.55);display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
+.dlg{background:var(--pn);border-radius:14px;padding:18px;width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px}
+textarea{width:100%;height:44vh;font:12.5px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:10px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+#toast.on{opacity:1}
+body.drag:after{content:attr(data-drop);position:fixed;inset:0;display:grid;place-items:center;background:var(--acs);color:var(--ac);font:600 24px Georgia,serif;z-index:8;border:3px dashed var(--ac)}
+@media(max-width:800px){.cols{grid-template-columns:1fr}aside{max-height:36vh}.m{grid-template-columns:34px 1fr}article{padding:16px}}
+.aip{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 32px));height:min(580px,calc(100% - 110px));background:var(--pn);border:1px solid var(--ln);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:flex;flex-direction:column;z-index:4;padding:12px;gap:8px}
+.aih{display:flex;justify-content:space-between;align-items:center}
+.aim{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.am{padding:8px 11px;border-radius:10px;overflow-wrap:anywhere;max-width:94%}
+.am.u{background:var(--acs);align-self:flex-end}
+.am.a{background:var(--bg);border:1px solid var(--ln);align-self:flex-start}
+.am pre{background:var(--cd);color:var(--cdt);border-radius:8px;margin:6px 0}
+.aif{display:flex;gap:6px;align-items:flex-end}
+.aif textarea{height:auto;flex:1}
+#pt{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+.rc{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b.p,.chip.on,.su{color:var(--ao,var(--pn))}
+.dlg{overflow:auto}
+.thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.th{font:inherit;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:2px solid transparent;cursor:pointer;text-align:left}
+.th i{width:14px;height:14px;border-radius:50%;flex:none}
+.th.on{outline:2px solid var(--ac);outline-offset:2px}
+.cc{display:flex;flex-wrap:wrap;gap:14px}
+.cc label{display:flex;align-items:center;gap:8px}
+.cc input{width:46px;height:32px;padding:0;border:1px solid var(--ln);border-radius:6px;background:none;cursor:pointer}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.mb{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:6px 10px;margin-bottom:10px}
+.mb span{flex:1;color:var(--mu);font-size:13px}
+.m.mh .bd{background:var(--acs);border-radius:8px;padding:6px 10px}
+.m.cur .bd{outline:2px solid var(--ac);outline-offset:3px}
+mark.pm{box-shadow:0 0 0 2px var(--hl)}
+</style></head>
+<body>
+<header><h1>ChatVault</h1>
+<nav><button class=tab data-a=tab data-v=chats>Chats</button><button class=tab data-a=tab data-v=code>Code</button><button class=tab data-a=tab data-v=stats>Stats</button></nav>
+<input id=q type=search placeholder="Search chats and code" aria-label="Search">
+<div class=act><button class="b p" data-a=imp>Import</button><button class=b data-a=paste>Paste chat</button><button class=b data-a=demo>Demo data</button><button class=b data-a=exp data-v=chat>Export</button><button class=b data-a=clear id=clr>Clear</button><button class=b data-a=theme>Theme</button><button class=b data-a=ui>EN / УК</button><button class="b p" data-a=ai>Ask AI</button></div></header>
+<main><div class=chips id=chips></div><div id=main></div></main>
+<div id=modal></div><div id=ai></div><div id=toast></div><input id=f type=file accept=".json,application/json" multiple hidden>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fd=t=>t?new Date(t).toLocaleDateString(S.ui=="uk"?"uk-UA":undefined,{year:"numeric",month:"short",day:"numeric"}):trs("no date");
+const LN=l=>({"c++":"cpp",js:"javascript",py:"python",ts:"typescript",sh:"bash","":"text"}[l.toLowerCase()]||l.toLowerCase());
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const min=c=>({id:c.id,title:c.title,src:c.src,ts:c.ts,msgs:c.msgs.map(m=>({r:m.r,t:m.t}))});
+const TOP={Loops:/\bfor\s*\(|\bwhile\s*\(|\bloops?\b|iterat/gi,Arrays:/\barrays?\b|\blists?\b|vector/gi,Functions:/\bfunctions?\b|\bdef\s|\breturn\b/gi,OOP:/\bclass(es)?\b|\bobjects?\b|inherit|polymorph/gi,Recursion:/recurs/gi,Strings:/\bstrings?\b|substr|\bchar\b/gi,Algorithms:/\bsort|binary search|big.?o\b|complexity|algorithm/gi,Debugging:/\berror|\bbug\b|exception|segfault|traceback/gi,Git:/\bgit\b|\bcommit|\bbranch/gi,Web:/\bhtml|\bcss\b|\bhttp|\bapi\b|\breact\b/gi,Data:/\bsql\b|database/gi};
+Object.assign(TOP,{Pointers:/pointers?|nullptr|dereference/gi,Memory:/\bmemory|\bheap\b|\bstack\b|malloc|garbage/gi,"Data structures":/\bstack|queue|linked list|\bstruct\b|\bmap\b/gi,Sorting:/\bsort/gi,"Trees and graphs":/\btrees?\b|\bgraphs?\b|\bnodes?\b|\bbfs\b|\bdfs\b/gi,"Hash tables":/\bhash|dictionary|\bmap\b/gi,"Files and I/O":/\bfiles?\b|\bstdin\b|\bcin\b|\bcout\b|\binput\b|\bprint/gi,Testing:/\btests?\b|\bassert|pytest|unit test/gi,Math:/\bprime|\bmodulo\b|fibonacci|matrix|\bgcd\b|factorial/gi,Python:/\bpython\b|\bdef\s|\bpip\b/gi,"C++":/c\+\+|\bcpp\b|std::|#include/gi,Java:/\bjava\b|System\.out/gi,JavaScript:/javascript|\bjs\b|node\.js|=>/gi,"Variables and types":/\bvariables?\b|\bint\b|\bfloat\b|\bdouble\b|\bboolean\b|data type/gi,Conditions:/\bif\b.+\belse\b|\bswitch\b|\bcondition/gi});
+const UK={Chats:"Чати",Code:"Код",Stats:"Статистика",Import:"Імпорт","Demo data":"Демо-дані",Export:"Експорт",Clear:"Очистити",Theme:"Тема","Paste chat":"Вставити чат","Ask AI":"Запитати ШІ","Click again":"Ще раз",You:"Ви",AI:"ШІ",Recent:"Нещодавні",Messages:"Повідомлення","Code blocks":"Блоки коду","Code lines":"Рядки коду",Languages:"Мови",Topics:"Теми","Chats per month":"Чати за місяцями","Search chats and code":"Пошук по чатах і коду","Your AI chats, in one place you can search":"Ваші чати з ШІ в одному місці, де їх можна шукати","Import conversations.json from ChatGPT (Settings, Data controls, Export data) or Claude (Settings, Privacy, Export data). Files are read in your browser and stay in this browser.":"Імпортуйте conversations.json з ChatGPT (Settings, Data controls, Export data) або Claude (Settings, Privacy, Export data). Файли читаються у вашому браузері й залишаються в ньому.","Import conversations.json":"Імпортувати conversations.json","Load demo chats":"Завантажити демо-чати","You can also drop files anywhere on this page.":"Файли можна також перетягнути будь-куди на сторінку.","No chats match. Try fewer words or clear the filters.":"Нічого не знайдено. Спробуйте менше слів або зніміть фільтри.","No code blocks found.":"Блоків коду не знайдено.","Nothing yet.":"Поки порожньо.","Use these numbers for the AI usage analysis in your project, or open Export and choose AI usage report.":"Ці цифри підійдуть для аналізу використання ШІ у вашому проєкті. Також можна відкрити Експорт і вибрати звіт про використання ШІ.","This chat (Markdown)":"Цей чат (Markdown)","All chats (Markdown)":"Усі чати (Markdown)","AI usage report":"Звіт про використання ШІ","Backup (JSON)":"Резервна копія (JSON)","Download file":"Завантажити файл","Copy to clipboard":"Копіювати",Close:"Закрити",Copy:"Копіювати","Paste the text into a .md or .json file to keep it.":"Вставте текст у файл .md або .json, щоб зберегти його.","Paste a chat":"Вставити чат","Links cannot be opened from this page. Open the shared chat, select all, copy, and paste the text here. Lines starting with You: or Claude: mark who is speaking.":"Посилання з цієї сторінки відкрити не можна. Відкрийте спільний чат, виділіть усе, скопіюйте й вставте текст сюди. Рядки, що починаються з You: або Claude:, показують, хто говорить.","Title (optional)":"Назва (необов’язково)","Paste the conversation here":"Вставте розмову сюди","Add to archive":"Додати в архів","Paste some text first":"Спершу вставте текст","Chat added":"Чат додано","AI helper":"Помічник ШІ","Include the open chat as context":"Додати відкритий чат як контекст","Ask a question":"Поставте запитання",Send:"Надіслати","Save conversation to archive":"Зберегти розмову в архів","New chat":"Новий чат","Saved to archive":"Збережено в архів","Ask about a concept, an error message, or your code. I can also use the chat you have open.":"Запитайте про тему, повідомлення про помилку чи свій код. Я можу також використати відкритий вами чат.","Thinking...":"Думаю...","The AI helper is not available in this view.":"Помічник ШІ недоступний у цьому вікні.","Access to the AI helper was not granted.":"Доступ до помічника ШІ не надано.","The AI helper failed. Try again in a moment.":"Помічник ШІ не відповів. Спробуйте ще раз за мить.","Download failed":"Не вдалося завантажити",Copied:"Скопійовано","Nothing to export yet":"Поки нічого експортувати","Click Clear again to delete the whole archive":"Натисніть «Очистити» ще раз, щоб видалити весь архів","Drop conversations.json to import":"Перетягніть conversations.json, щоб імпортувати","no date":"без дати",Loops:"Цикли",Arrays:"Масиви",Functions:"Функції",OOP:"ООП",Recursion:"Рекурсія",Strings:"Рядки",Algorithms:"Алгоритми",Debugging:"Налагодження",Web:"Веб",Data:"Бази даних",Pointers:"Вказівники",Memory:"Пам’ять","Data structures":"Структури даних",Sorting:"Сортування","Trees and graphs":"Дерева й графи","Hash tables":"Хеш-таблиці","Files and I/O":"Файли та ввід-вивід",Testing:"Тестування",Math:"Математика","Variables and types":"Змінні та типи",Conditions:"Умови"};
+Object.assign(UK,{Paper:"Папір",Midnight:"Північ",Ocean:"Океан",Forest:"Ліс",Sunset:"Захід",Lavender:"Лаванда",Graphite:"Графіт",Nord:"Норд","Plum Night":"Сливова ніч",Terminal:"Термінал","Custom colors":"Власні кольори","Pick three colors. Everything else adapts.":"Оберіть три кольори, решта підлаштується.",Background:"Фон",Text:"Текст",Accent:"Акцент"});
+const RX=[[/^AI wrote (\d+)% of the words in your archive$/,"ШІ написав $1% слів у вашому архіві"],[/^You (\d+)%$/,"Ви $1%"],[/^AI (\d+)%$/,"ШІ $1%"],[/(\d+) messages/,(m,n)=>n+" "+((n%10>1&&n%10<5&&(n%100<12||n%100>14))||(n%10==1&&n%100!=11)?"повідомлення":"повідомлень")],[/^Imported (\d+) chats(?:, (\d+) duplicates skipped)?$/,(m,a,b)=>"Імпортовано чатів: "+a+(b?", дублікатів пропущено: "+b:"")],[/^Could not read (.*): expected conversations.json from ChatGPT or Claude$/,"Не вдалося прочитати $1: потрібен conversations.json з ChatGPT або Claude"]];
+function trs(s){if(S.ui!="uk")return s;const k=s.trim();if(UK.hasOwnProperty(k))return s.replace(k,UK[k]);for(const[r,v]of RX)if(r.test(s))return s.replace(r,v);return s}
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgb=a=>"#"+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,"0")).join("");
+const mix=(a,b,t)=>{const x=hx(a),y=hx(b);return rgb(x.map((v,i)=>v*(1-t)+y[i]*t))};
+const lum=h=>{const c=hx(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function vars(t){const L=lum(t.bg)>.4;return{"--bg":t.bg,"--ink":t.ink,"--ac":t.ac,"--pn":mix(t.bg,"#ffffff",L?.65:.06),"--mu":mix(t.ink,t.bg,.35),"--ln":mix(t.bg,t.ink,.14),"--acs":mix(t.bg,t.ac,L?.16:.25),"--hl":L?"#ffe66b":"#6b5600","--cd":lum(t.ink)<.4?mix(t.ink,"#000000",.2):mix(t.bg,"#000000",.45),"--ao":lum(t.ac)>.35?"#111111":"#ffffff"}}
+function applyTheme(t){const r=document.documentElement,v=vars(t);Object.keys(v).forEach(k=>r.style.setProperty(k,v[k]));r.style.colorScheme=lum(t.bg)>.4?"light":"dark"}
+const PRE=[{n:"Paper",bg:"#f4f5f9",ink:"#171c2e",ac:"#2848d8"},{n:"Midnight",bg:"#0f1220",ink:"#e8ebf6",ac:"#8ea2ff"},{n:"Ocean",bg:"#eef7fa",ink:"#0f2a33",ac:"#0a7f9e"},{n:"Forest",bg:"#f1f6ef",ink:"#1b2a1f",ac:"#2f7d4f"},{n:"Sunset",bg:"#fdf3ec",ink:"#3a2220",ac:"#c4481f"},{n:"Lavender",bg:"#f5f1fb",ink:"#271f3a",ac:"#7a4dd8"},{n:"Graphite",bg:"#1c1d21",ink:"#e9eaee",ac:"#7fb0ff"},{n:"Nord",bg:"#2e3440",ink:"#e5e9f0",ac:"#88c0d0"},{n:"Plum Night",bg:"#1d1429",ink:"#efe6fa",ac:"#d28cff"},{n:"Terminal",bg:"#0b140e",ink:"#c8f0d0",ac:"#5fe08a"}];
+const pick=i=>({id:i,bg:PRE[i].bg,ink:PRE[i].ink,ac:PRE[i].ac});
+let TH=pick(matchMedia("(prefers-color-scheme:dark)").matches?1:0);applyTheme(TH);
+const themeDlg=()=>'<div class=ov><div class=dlg><h3>Theme</h3><div class=thg>'+PRE.map((p,i)=>'<button class="th'+(TH.id===i?" on":"")+'" data-a=pre data-v='+i+' style="background:'+p.bg+';color:'+p.ink+';border-color:'+mix(p.bg,p.ink,.2)+'"><i style="background:'+p.ac+'"></i>'+p.n+"</button>").join("")+'</div><h3>Custom colors</h3><p class=mu>Pick three colors. Everything else adapts.</p><div class=cc><label>Background <input type=color id=cb value="'+TH.bg+'"></label><label>Text <input type=color id=ci value="'+TH.ink+'"></label><label>Accent <input type=color id=ca value="'+TH.ac+'"></label></div><div><button class="b p" data-a=close>Close</button></div></div></div>';
+const SEP="[^\\p{L}\\p{N}]+";
+const nz=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const qtok=()=>nz(S.q).split(" ").filter(Boolean);
+const qinfo=()=>{const t=qtok();return{p:t.join(" "),t}};
+function ms(m,Q){const n=m.n;if(n.includes(Q.p))return 1000+Math.round(1000*Q.p.length/n.length);const k=Q.t.filter(w=>n.includes(w)).length;return k==Q.t.length?100+k*10:k*10}
+function loc(c){const Q=qinfo();if(!Q.p)return null;if(c.lk===Q.p)return c.lv;const sc=c.msgs.map(m=>ms(m,Q)),bs=sc.reduce((a,b)=>Math.max(a,b),0),th=bs>=1000?1000:bs>=100?100:1,h=[];sc.forEach((s,i)=>{if(bs&&s>=th)h.push(i)});c.lk=Q.p;return c.lv={best:bs?sc.indexOf(bs):-1,bs,hits:h,kind:bs>=1000?"exact":bs>=100?"all":"some"}}
+function pos(m){const t=qtok(),r=(t.length>1&&new RegExp(t.join(SEP),"iu").exec(m.t))||new RegExp(t.join("|"),"iu").exec(m.t);return r?r.index:0}
+let HC={};
+function hl(s){if(HC.q!==S.q){const t=qtok();HC={q:S.q,rx:t.length?new RegExp("(&#?\\w+;)|("+(t.length>1?t.join(SEP)+"|":"")+t.join("|")+")","giu"):null}}return HC.rx?s.replace(HC.rx,(m,e)=>e?m:/[^\p{L}\p{N}]/u.test(m)?"<mark class=pm>"+m+"</mark>":"<mark>"+m+"</mark>"):s}
+function view(){const Q=qinfo();let L=S.chats.map(c=>{if(!Q.p)return{c,s:0,a:1};const l=loc(c),tt=nz(c.title);return{c,s:l.bs*1000+(tt.includes(Q.p)?900000:Q.t.filter(w=>tt.includes(w)).length*300)+Math.min(l.hits.length,50),a:Q.t.every(w=>c.lc.includes(w))}});if(Q.p)L=L.some(x=>x.a)?L.filter(x=>x.a):L.filter(x=>x.s>0);return L.filter(x=>(!S.topic||x.c.tags.includes(S.topic))&&(!S.src||x.c.src==S.src)).sort((a,b)=>b.s-a.s||b.c.ts-a.c.ts).map(x=>x.c)}
+function snip(c){const l=loc(c),m=l&&l.best>=0?c.msgs[l.best]:c.msgs[0];if(!m)return"";const i=l&&l.best>=0?pos(m):0,b=Math.max(0,i-50);return hl(esc((b?"… ":"")+m.t.slice(b,b+170).replace(/\s+/g," ")))}
+const kb=c=>{const l=loc(c);return l&&l.bs?" &nbsp; "+trs(l.kind=="exact"?"Exact match":l.kind=="all"?"All words":"Some words"):""};
+function focusHit(){const c=S.chats.find(x=>x.id==S.sel),l=c&&loc(c);if(!l||!l.hits.length)return;const i=l.hits[Math.min(S.hi,l.hits.length-1)];document.querySelectorAll(".m.cur").forEach(e=>e.classList.remove("cur"));const el=document.querySelector('.m[data-i="'+i+'"]');if(!el)return;el.classList.add("cur");const b=$("#mbt");if(b)b.textContent=trs("Match "+(S.hi+1)+" of "+l.hits.length+", message "+(i+1)+" of "+c.msgs.length);(el.querySelector("mark.pm")||el.querySelector("mark")||el).scrollIntoView({block:"center",behavior:"smooth"})}
+Object.assign(UK,{"Exact match":"Точний збіг","All words":"Усі слова","Some words":"Частина слів",Prev:"Назад",Next:"Далі"});
+RX.push([/^Match (\d+) of (\d+), message (\d+) of (\d+)$/,"Збіг $1 з $2, повідомлення $3 з $4"]);
+const SKIP=".bd,pre,.it,.lnk,.rc,.am,article h2,textarea";
+function tr(root){if(S.ui!="uk")return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!n.parentElement.closest(SKIP))n.nodeValue=trs(n.nodeValue)}
+function chrome(){document.documentElement.lang=S.ui;document.querySelectorAll("header .tab,header .b").forEach(e=>{if(e.dataset.a=="ui")return;e.dataset.i=e.dataset.i||e.textContent;e.textContent=trs(e.dataset.i)});$("#clr").textContent=trs(S.arm?"Click again":"Clear");$("#q").placeholder=trs("Search chats and code");document.body.dataset.drop=trs("Drop conversations.json to import");document.querySelectorAll("#modal [placeholder]").forEach(e=>e.placeholder=trs(e.placeholder));["#chips","#main","#modal"].forEach(s=>tr($(s)))}
+function rec(){const r=S.recent.map(id=>S.chats.find(c=>c.id==id)).filter(Boolean);return r.length&&!S.q?'<p class=mu>Recent</p><div class=chips>'+r.map(c=>'<button class="chip rc" data-a=open data-id="'+esc(c.id)+'" title="'+esc(c.title)+'">'+esc(c.title)+"</button>").join("")+"</div>":""}
+const pasteDlg=()=>'<div class=ov><div class=dlg><h3>Paste a chat</h3><p class=mu>Links cannot be opened from this page. Open the shared chat, select all, copy, and paste the text here. Lines starting with You: or Claude: mark who is speaking.</p><input id=pt placeholder="Title (optional)"><textarea id=px placeholder="Paste the conversation here"></textarea><div><button class="b p" data-a=padd>Add to archive</button> <button class=b data-a=close>Close</button></div></div></div>';
+function pp(x,ti){const m=[],R=/^(you said|chatgpt said|claude said|gemini said|user|human|you|me|assistant|chatgpt|claude|ai|gemini|copilot)\s*:\s*(.*)$/i;let cur=null;x.split("\n").forEach(l=>{const g=R.exec(l.trim());if(g){cur={r:/^(you|user|human|me)/i.test(g[1])?"u":"a",t:g[2]};m.push(cur)}else if(cur)cur.t+="\n"+l;else if(l.trim()){cur={r:"a",t:l};m.push(cur)}});m.forEach(g=>g.t=g.t.trim());return{id:"paste:"+Date.now(),title:ti||(m[0]?m[0].t.slice(0,60):"Pasted chat"),src:"Pasted",ts:Date.now(),msgs:m.filter(g=>g.t)}}
+async function dl(){const c=S.chats.find(x=>x.id==S.sel),n={chat:((c&&c.title.replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").slice(0,40))||"chat")+".md",all:"chatvault-all.md",rep:"ai-usage-report.md",json:"chatvault-backup.json"}[S.ex.v];let d=null;try{d=await claude.use("downloads")}catch(e){}if(!d){cp(S.ex.t);return}try{await d.save({filename:n,data:S.ex.t})}catch(e){if(!e||e.code!="declined")toast("Download failed")}}
+async function sampler(){if(SM===undefined){try{SM=await claude.use("sample")}catch(e){SM=null}}return SM}
+const aimd=t=>t.split(/```[\w+#-]*\n?([\s\S]*?)```/).map((p,i)=>i%2?"<pre>"+esc(p)+"</pre>":esc(p).replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>")).join("");
+function aiPanel(){const p=$("#ai");if(!A.open){p.innerHTML="";return}p.innerHTML='<div class=aip><div class=aih><b>AI helper</b><button class=b data-a=aiclose>Close</button></div><div class=aim id=aim></div><label class=mu><input type=checkbox id=aic checked> Include the open chat as context</label><div class=aif><textarea id=ait rows=2 placeholder="Ask a question"></textarea><button class="b p" data-a=aisend>Send</button></div><div><button class=b data-a=aisave>Save conversation to archive</button> <button class=b data-a=aiclr>New chat</button></div></div>';p.querySelectorAll("[placeholder]").forEach(e=>e.placeholder=trs(e.placeholder));tr(p);aiDraw();$("#ait").focus()}
+function aiDraw(){const m=$("#aim");if(!m)return;m.innerHTML=A.msgs.length?A.msgs.map(x=>'<div class="am '+(x.role=="user"?"u":"a")+'">'+(x.content?aimd(x.content):'<span class=mu>'+trs("Thinking...")+"</span>")+"</div>").join(""):"<p class=mu>Ask about a concept, an error message, or your code. I can also use the chat you have open.</p>";tr(m);m.scrollTop=m.scrollHeight}
+async function aiSend(){const el=$("#ait"),q=el&&el.value.trim();if(!q||A.busy)return;const sm=await sampler();if(!sm){A.msgs.push({role:"assistant",content:trs("The AI helper is not available in this view.")});aiDraw();return}
+el.value="";A.msgs.push({role:"user",content:q});const out={role:"assistant",content:""};A.msgs.push(out);A.busy=1;aiDraw();
+const c=S.chats.find(x=>x.id==S.sel),cx=$("#aic").checked&&c?"\n\nThe student has this archived chat open:\n"+mdChat(c).slice(0,6000):"",h=A.msgs.slice(0,-1).map(m=>(m.role=="user"?"Student: ":"Helper: ")+m.content).join("\n\n");
+try{A.ac=new AbortController();const r=await sm("You are the built-in study helper of ChatVault, an archive of AI chats for a first-year student learning programming fundamentals. Be a patient tutor: explain step by step, keep answers short, show small examples, and encourage the student to understand and test the code, not just copy it. Reply in "+(S.ui=="uk"?"Ukrainian":"English")+"."+cx+"\n\nConversation so far:\n"+h+"\n\nWrite only the next Helper reply.",{cache:false,signal:A.ac.signal,onText:({text})=>{out.content=text;aiDraw()}});out.content=r.text||out.content}catch(e){out.content=out.content||trs(e&&e.code=="not_granted"?"Access to the AI helper was not granted.":"The AI helper failed. Try again in a moment.")}A.busy=0;aiDraw()}
+function aiAct(a){if(a=="ai"){A.open=!A.open;aiPanel()}else if(a=="aiclose"){A.open=0;aiPanel()}else if(a=="aisend")aiSend();else if(a=="aiclr"){if(A.ac)A.ac.abort();A.msgs=[];A.busy=0;aiDraw()}else if(a=="aisave"){const m=A.msgs.filter(x=>x.content);if(!m.length)return;const c=enrich({id:"ai:"+Date.now(),title:m[0].content.slice(0,60),src:"ChatVault AI",ts:Date.now(),msgs:m.map(x=>({r:x.role=="user"?"u":"a",t:x.content}))});S.chats.unshift(c);save();toast("Saved to archive");render()}}
+const DEMO=[["Why does my for loop skip the last item?",[["u","My C++ loop skips the last element of the array:\n~~~cpp\nfor (int i = 0; i < n - 1; i++) sum += a[i];\n~~~"],["a","The condition i < n - 1 stops one step early. Arrays are zero-based, so the last index is n - 1 and the loop must run while i < n:\n~~~cpp\nfor (int i = 0; i < n; i++) sum += a[i];\n~~~\nA range-based loop avoids the off-by-one error entirely."]]],
+["Recursion explained with factorial",[["u","Explain recursion with a simple example in Python."],["a","A recursive function calls itself on a smaller problem until it reaches a base case:\n~~~python\ndef fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n~~~\nWithout the base case the function would recurse forever and raise an error."]]],
+["Classes and inheritance in Java",[["u","What is the difference between a class and an object? Show inheritance."],["a","A class is a blueprint, an object is an instance of it. A subclass inherits fields and methods:\n~~~java\nclass Animal { void speak() { System.out.println(\"...\"); } }\nclass Dog extends Animal { void speak() { System.out.println(\"Woof\"); } }\n~~~\nOverriding speak is a simple case of polymorphism: the object decides which method runs."]]],
+["Binary search vs linear search",[["u","When is binary search better than a linear search? What is the complexity?"],["a","Binary search needs a sorted array and runs in O(log n), while linear search is O(n):\n~~~python\ndef bsearch(a, x):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == x: return mid\n        if a[mid] < x: lo = mid + 1\n        else: hi = mid - 1\n    return -1\n~~~\nFor small arrays the difference in speed is negligible."]]]];
+let S={chats:[],tab:"chats",sel:null,q:"",topic:"",src:"",lang:"",codes:[],ex:null,arm:0,ui:"en",recent:[],pa:0,tp:0,hi:0,auto:0,sc:0},tm,A={open:0,msgs:[],busy:0,ac:null},SM;
+const DB={open(){return new Promise((ok,no)=>{try{const r=indexedDB.open("chatvault",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})},
+async get(k="chats"){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})}catch(e){return[]}},
+async set(v,k="chats"){try{const d=await this.open();d.transaction("kv","readwrite").objectStore("kv").put(v,k)}catch(e){}}};
+const save=()=>DB.set(S.chats.map(min));
+function toast(s){const t=$("#toast");t.textContent=trs(s);t.className="on";clearTimeout(tm);tm=setTimeout(()=>t.className="",3200)}
+function enrich(c){c.tx=c.title+"\n"+c.msgs.map(m=>m.t).join("\n");c.lc=nz(c.tx);c.tags=Object.keys(TOP).filter(k=>(c.tx.match(TOP[k])||[]).length>1);c.blocks=[];c.w={u:0,a:0};c.msgs.forEach(m=>{m.n=nz(m.t);c.w[m.r]+=(m.t.match(/\S+/g)||[]).length;m.t.replace(/```([\w+#-]*)\n([\s\S]*?)```/g,(_,l,k)=>{c.blocks.push({l:LN(l),c:k.trim()})})});return c}
+function parse(d){const a=Array.isArray(d)?d:(d&&d.chats)||[];return a.map(c=>{
+if(c.mapping){const m=[];let n=c.mapping[c.current_node];while(n){const g=n.message;if(g&&g.author&&(g.author.role=="user"||g.author.role=="assistant")){const t=((g.content&&g.content.parts)||[]).filter(p=>typeof p=="string").join("\n").trim();if(t)m.push({r:g.author.role=="user"?"u":"a",t})}n=c.mapping[n.parent]}
+return{id:"gpt:"+(c.id||c.conversation_id||c.title),title:c.title||"Untitled",src:"ChatGPT",ts:(c.create_time||0)*1000,msgs:m.reverse()}}
+if(c.chat_messages)return{id:"claude:"+(c.uuid||c.name),title:c.name||"Untitled",src:"Claude",ts:Date.parse(c.created_at)||0,msgs:c.chat_messages.map(g=>({r:g.sender=="human"?"u":"a",t:(g.text||(g.content||[]).map(x=>x.text||"").join("\n")).trim()})).filter(g=>g.t)};
+if(c.msgs)return c;return null}).filter(c=>c&&c.msgs.length)}
+async function imp(files){let add=0,dup=0;for(const f of files){try{for(const c of parse(JSON.parse(await f.text()))){if(S.chats.some(x=>x.id==c.id))dup++;else{S.chats.push(enrich(c));add++}}}catch(e){toast("Could not read "+f.name+": expected conversations.json from ChatGPT or Claude")}}
+S.chats.sort((a,b)=>b.ts-a.ts);save();if(add||dup)toast("Imported "+add+" chats"+(dup?", "+dup+" duplicates skipped":""));if(!S.sel&&S.chats[0])S.sel=S.chats[0].id;render()}
+function demo(){DEMO.forEach((d,i)=>{const id="demo:"+i;if(!S.chats.some(x=>x.id==id))S.chats.push(enrich({id,title:d[0],src:"Demo",ts:Date.now()-i*864e5*9,msgs:d[1].map(m=>({r:m[0],t:m[1].replace(/~~~/g,"```")}))}))});S.chats.sort((a,b)=>b.ts-a.ts);if(!S.sel)S.sel=S.chats[0].id;save();render()}
+const terms=()=>S.q.toLowerCase().split(/\s+/).filter(Boolean);
+const hlOld=s=>{const t=S.q.split(/\s+/).filter(Boolean).map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));return t.length?s.replace(new RegExp("("+t.join("|")+")","gi"),"<mark>$1</mark>"):s};
+function viewOld(){const t=terms();return S.chats.map(c=>{let s=0;for(const w of t){const n=c.lc.split(w).length-1;if(!n)return null;s+=n+(c.title.toLowerCase().includes(w)?5:0)}return{c,s}}).filter(x=>x&&(!S.topic||x.c.tags.includes(S.topic))&&(!S.src||x.c.src==S.src)).sort((a,b)=>b.s-a.s||b.c.ts-a.c.ts).map(x=>x.c)}
+function snipOld(c){const w=terms()[0],i=w?c.lc.indexOf(w):0,b=Math.max(0,i-40);return hl(esc(c.tx.slice(b,b+130).replace(/\s+/g," ")))}
+function md(t){return t.split(/```([\w+#-]*)\n([\s\S]*?)```/).map((p,i,a)=>{if(i%3==0)return hl(esc(p)).replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");if(i%3==1)return"";S.codes.push(p);return'<div class=cb><div class=ch><span>'+esc(LN(a[i-1]))+'</span><button class=cp data-a=copy data-i='+(S.codes.length-1)+'>Copy</button></div><pre>'+hl(esc(p))+"</pre></div>"}).join("")}
+const chip=(a,v,on)=>'<button class="chip'+(on?" on":"")+'" data-a='+a+' data-v="'+esc(v)+'">'+esc(v)+"</button>";
+function chips(){const tc={},sc={};S.chats.forEach(c=>{c.tags.forEach(t=>tc[t]=1);sc[c.src]=1});const s=Object.keys(sc);return(s.length>1?s.map(k=>chip("src",k,S.src==k)).join(""):"")+Object.keys(tc).sort().map(k=>chip("topic",k,S.topic==k)).join("")}
+function chatView(c){S.codes=[];const l=loc(c),H=new Set(l?l.hits:[]),hi=l&&l.hits.length?Math.min(S.hi,l.hits.length-1):0,cu=l&&l.hits.length?l.hits[hi]:-1;S.hi=hi;return(cu>=0?'<div class=mb><b>'+(l.kind=="exact"?"Exact match":l.kind=="all"?"All words":"Some words")+'</b><span id=mbt>Match '+(hi+1)+" of "+l.hits.length+", message "+(cu+1)+" of "+c.msgs.length+'</span><button class=b data-a=mprev>Prev</button><button class=b data-a=mnext>Next</button></div>':"")+"<article><h2>"+hl(esc(c.title))+'</h2><p class=mu>'+esc(c.src)+" &nbsp; "+fd(c.ts)+" &nbsp; "+c.msgs.length+" messages &nbsp; "+c.tags.map(t=>'<span class=tg>'+esc(t)+"</span>").join(" ")+"</p>"+c.msgs.map((m,i)=>'<section data-i='+i+' class="m '+m.r+(H.has(i)?" mh":"")+(i==cu?" cur":"")+'"><div class=who>'+(m.r=="u"?"You":"AI")+'</div><div class=bd>'+md(m.t)+"</div></section>").join("")+"</article>"}
+function chatsTab(){const L=view();if(S.auto&&S.q&&L.length)S.sel=L[0].id;if(L.length&&!L.some(c=>c.id==S.sel))S.sel=L[0].id;const c=L.find(x=>x.id==S.sel);if(S.sc&&c){const l=loc(c);S.hi=l&&l.hits.length?Math.max(0,l.hits.indexOf(l.best)):0}
+return rec()+'<div class=cols><aside>'+(L.length?L.map(x=>'<button class="it'+(x.id==S.sel?" on":"")+'" data-a=open data-id="'+esc(x.id)+'"><b>'+hl(esc(x.title))+"</b><small>"+fd(x.ts)+" &nbsp; "+esc(x.src)+kb(x)+"</small><span>"+snip(x)+"</span></button>").join(""):'<p class=mu>No chats match. Try fewer words or clear the filters.</p>')+"</aside><div>"+(c?chatView(c):"")+"</div></div>"}
+function codeTab(){S.codes=[];const t=terms(),all=S.chats.flatMap(c=>c.blocks.map(b=>({l:b.l,c:b.c,t:c.title,id:c.id}))).filter(b=>t.every(w=>(b.c+b.t).toLowerCase().includes(w)));
+const lg=tally(all.map(b=>b.l)),L=all.filter(b=>!S.lang||b.l==S.lang).slice(0,60);
+return'<div class=chips>'+lg.map(x=>chip("lang",x[0],S.lang==x[0])).join("")+"</div>"+(L.length?L.map(b=>{S.codes.push(b.c);return'<div class=card><button class=lnk data-a=open data-id="'+esc(b.id)+'">'+esc(b.t)+'</button><div class=cb><div class=ch><span>'+esc(b.l)+'</span><button class=cp data-a=copy data-i='+(S.codes.length-1)+'>Copy</button></div><pre>'+hl(esc(b.c))+"</pre></div></div>"}).join(""):'<p class=mu>No code blocks found.</p>')}
+function tally(l){const o={};l.forEach(k=>o[k]=(o[k]||0)+1);return Object.entries(o).sort((a,b)=>b[1]-a[1])}
+function bars(e){const m=Math.max(1,...e.map(x=>x[1]));return e.length?e.map(x=>'<div class=br><span>'+esc(x[0])+'</span><i style="--w:'+Math.round(x[1]/m*100)+'%"></i><b>'+x[1]+"</b></div>").join(""):'<p class=mu>Nothing yet.</p>'}
+function statsTab(){const C=S.chats,wu=sum(C,c=>c.w.u),wa=sum(C,c=>c.w.a),pa=Math.round(wa/((wu+wa)||1)*100),bl=C.flatMap(c=>c.blocks),mo=tally(C.filter(c=>c.ts).map(c=>new Date(c.ts).toISOString().slice(0,7))).sort((a,b)=>a[0]<b[0]?-1:1).slice(-12);
+return'<h2 class=hero>AI wrote '+pa+"% of the words in your archive</h2><div class=split><div class=su style=\"flex:"+(wu||1)+"\">You "+(100-pa)+'%</div><div class=sa style="flex:'+(wa||1)+'">AI '+pa+"%</div></div><div class=kp>"+[["Chats",C.length],["Messages",sum(C,c=>c.msgs.length)],["Code blocks",bl.length],["Code lines",sum(bl,b=>b.c.split("\n").length)]].map(k=>"<div><b>"+k[1]+"</b>"+k[0]+"</div>").join("")+'</div><div class=g2><section class=card><h3>Languages</h3>'+bars(tally(bl.map(b=>b.l)).slice(0,8))+"</section><section class=card><h3>Topics</h3>"+bars(tally(C.flatMap(c=>c.tags)).slice(0,8))+"</section><section class=card><h3>Chats per month</h3>"+bars(mo)+'</section></div><p class=mu>Use these numbers for the AI usage analysis in your project, or open Export and choose AI usage report.</p>'}
+const empty=()=>'<div class=empty><h2>Your AI chats, in one place you can search</h2><p>Import conversations.json from ChatGPT (Settings, Data controls, Export data) or Claude (Settings, Privacy, Export data). Files are read in your browser and stay in this browser.</p><p><button class="b p" data-a=imp>Import conversations.json</button> <button class=b data-a=demo>Load demo chats</button></p><p class=mu>You can also drop files anywhere on this page.</p></div>';
+const mdChat=c=>"# "+c.title+"\n\n"+c.src+", "+fd(c.ts)+"\n\n"+c.msgs.map(m=>"## "+(m.r=="u"?"You":"AI")+"\n\n"+m.t).join("\n\n")+"\n";
+function report(){const C=S.chats,wu=sum(C,c=>c.w.u),wa=sum(C,c=>c.w.a),t=(wu+wa)||1,bl=C.flatMap(c=>c.blocks),L=a=>a.map(x=>"- "+x[0]+": "+x[1]).join("\n")||"- none";
+return"# AI usage report\n\nGenerated "+fd(Date.now())+"\n\n- Chats: "+C.length+"\n- Messages: "+sum(C,c=>c.msgs.length)+"\n- Words written by me: "+wu+" ("+Math.round(wu/t*100)+"%)\n- Words written by AI: "+wa+" ("+Math.round(wa/t*100)+"%)\n- Code blocks: "+bl.length+"\n\n## Topics\n"+L(tally(C.flatMap(c=>c.tags)))+"\n\n## Languages\n"+L(tally(bl.map(b=>b.l)))+"\n\n## Chats\n"+C.map(c=>"- "+fd(c.ts)+": "+c.title+" ("+c.src+")").join("\n")+"\n\n## Reflection\n- Which AI answers did I verify by running the code?\n- What did I change before using AI code?\n- Where did AI help most, and where was it wrong?\n"}
+function exportOf(v){const C=S.chats,c=C.find(x=>x.id==S.sel)||C[0];if(v=="all")return{v,t:C.map(mdChat).join("\n---\n\n")};if(v=="json")return{v,t:JSON.stringify(C.map(min),null,1)};if(v=="rep")return{v,t:report()};return{v:"chat",t:mdChat(c)}}
+const modal=()=>'<div class=ov><div class=dlg><h3>Export</h3><div class=chips>'+[["chat","This chat (Markdown)"],["all","All chats (Markdown)"],["rep","AI usage report"],["json","Backup (JSON)"]].map(x=>'<button class="chip'+(S.ex.v==x[0]?" on":"")+'" data-a=exp data-v='+x[0]+'>'+x[1]+"</button>").join("")+'</div><textarea readonly>'+esc(S.ex.t)+'</textarea><div><button class="b p" data-a=dl>Download file</button> <button class=b data-a=cpall>Copy to clipboard</button> <button class=b data-a=close>Close</button></div><p class=mu>Paste the text into a .md or .json file to keep it.</p></div></div>';
+async function cp(t){try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement("textarea");x.value=t;document.body.append(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}toast("Copied")}
+function render(){document.querySelectorAll("[data-a=tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==S.tab));$("#clr").textContent=S.arm?"Click again":"Clear";
+$("#chips").innerHTML=S.chats.length&&S.tab=="chats"?chips():"";
+$("#main").innerHTML=S.chats.length?({chats:chatsTab,code:codeTab,stats:statsTab}[S.tab])():empty();
+$("#modal").innerHTML=S.ex?modal():S.pa?pasteDlg():S.tp?themeDlg():"";chrome();S.auto=0;if(S.sc){S.sc=0;if(S.tab=="chats")requestAnimationFrame(focusHit)}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,d=b.dataset;
+if(a!="clear")S.arm=0;
+if(a=="tab")S.tab=d.v;
+else if(a=="open"){S.sel=d.id;S.tab="chats";S.sc=1;S.recent=[d.id].concat(S.recent.filter(x=>x!=d.id)).slice(0,8);DB.set(S.recent,"recent")}
+else if(a=="topic")S.topic=S.topic==d.v?"":d.v;
+else if(a=="src")S.src=S.src==d.v?"":d.v;
+else if(a=="lang")S.lang=S.lang==d.v?"":d.v;
+else if(a=="copy"){cp(S.codes[d.i]);return}
+else if(a=="cpall"){cp(S.ex.t);return}
+else if(a=="imp"){$("#f").click();return}
+else if(a=="demo"){demo();return}
+else if(a=="exp"){if(!S.chats.length){toast("Nothing to export yet");return}S.ex=exportOf(d.v)}
+else if(a=="close"){S.ex=null;S.pa=0;S.tp=0}
+else if(a=="mnext"||a=="mprev"){const c=S.chats.find(x=>x.id==S.sel),l=c&&loc(c);if(l&&l.hits.length){S.hi=(S.hi+(a=="mnext"?1:l.hits.length-1))%l.hits.length;focusHit()}return}
+else if(a=="paste")S.pa=1;
+else if(a=="padd"){const x=$("#px").value.trim(),c=x&&enrich(pp(x,$("#pt").value.trim()));if(!c||!c.msgs.length){toast("Paste some text first");return}S.chats.unshift(c);S.sel=c.id;S.tab="chats";S.pa=0;save();toast("Chat added")}
+else if(a=="ui"){S.ui=S.ui=="uk"?"en":"uk";DB.set(S.ui,"lang");if(A.open)aiPanel()}
+else if(a=="dl"){dl();return}
+else if(a.startsWith("ai")){aiAct(a);return}
+else if(a=="clear"){if(S.arm){S.chats=[];S.sel=null;S.arm=0;save()}else{S.arm=1;toast("Click Clear again to delete the whole archive")}}
+else if(a=="pre"){TH=pick(+d.v);applyTheme(TH);DB.set(TH,"theme")}
+else if(a=="theme")S.tp=1;
+render()});
+document.addEventListener("input",e=>{if(["cb","ci","ca"].includes(e.target.id)){TH={id:"custom",bg:$("#cb").value,ink:$("#ci").value,ac:$("#ca").value};applyTheme(TH);DB.set(TH,"theme");document.querySelectorAll(".th.on").forEach(b=>b.classList.remove("on"))}});
+let qt=0;const qgo=()=>{qt=0;S.auto=1;S.sc=1;render()};
+$("#q").oninput=e=>{S.q=e.target.value;clearTimeout(qt);qt=setTimeout(qgo,220)};
+$("#f").onchange=e=>{imp([...e.target.files]);e.target.value=""};
+addEventListener("keydown",e=>{if(e.key=="Escape"&&(S.ex||S.pa||S.tp)){S.ex=null;S.pa=0;S.tp=0;render()}if(e.key=="Enter"&&!e.shiftKey&&e.target.id=="ait"){e.preventDefault();aiSend()}if(e.key=="Enter"&&e.target.id=="q"){e.preventDefault();if(qt){clearTimeout(qt);qgo();return}const c=S.chats.find(x=>x.id==S.sel),l=c&&loc(c);if(S.tab=="chats"&&l&&l.hits.length){S.hi=(S.hi+(e.shiftKey?l.hits.length-1:1))%l.hits.length;focusHit()}}});
+addEventListener("dragover",e=>{e.preventDefault();document.body.classList.add("drag")});
+addEventListener("dragleave",e=>{if(!e.relatedTarget)document.body.classList.remove("drag")});
+addEventListener("drop",e=>{e.preventDefault();document.body.classList.remove("drag");imp([...e.dataTransfer.files])});
+(async()=>{const th=await DB.get("theme");if(th&&th.bg){TH=th;applyTheme(TH)}S.recent=await DB.get("recent");const lg=await DB.get("lang");S.ui=typeof lg=="string"?lg:(navigator.language||"").startsWith("uk")?"uk":"en";S.chats=(await DB.get()).map(enrich).sort((a,b)=>b.ts-a.ts);if(S.chats[0])S.sel=S.chats[0].id;render()})();
+</script></body></html>
